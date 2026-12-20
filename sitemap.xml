@@ -7,6 +7,10 @@
     <loc>https://dhairya-portfolio-23.vercel.app/</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image>
+      <image:loc>https://dhairya-portfolio-23.vercel.app/home.png</image:loc>
+      <image:title>Dhairya Sanghvi — Home Page Banner</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://dhairya-portfolio-23.vercel.app/og-image-400kb.png</image:loc>
       <image:title>Dhairya Sanghvi — Web Developer &amp; Cyber Security Pursuer Banner</image:title>
       <image:caption>Official portfolio banner for Dhairya Sanghvi from Jamnagar, Gujarat, India</image:caption>
@@ -37,6 +41,10 @@
     <loc>https://dhairya-portfolio-23.vercel.app/about</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image>
+      <image:loc>https://dhairya-portfolio-23.vercel.app/about.jpg</image:loc>
+      <image:title>Dhairya Sanghvi — About Page Banner</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://dhairya-portfolio-23.vercel.app/dhairya.png</image:loc>
       <image:title>Portrait of Dhairya Sanghvi (Black Suit &amp; Red Tie)</image:title>
     </image:image>
@@ -61,6 +69,10 @@
     <loc>https://dhairya-portfolio-23.vercel.app/education</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image>
+      <image:loc>https://dhairya-portfolio-23.vercel.app/education.jpg</image:loc>
+      <image:title>Dhairya Sanghvi — Education Page Banner</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://dhairya-portfolio-23.vercel.app/og-image-400kb.png</image:loc>
       <image:title>Education — Dhairya Sanghvi (B.Voc IT, JVIMS Jamnagar, GTU)</image:title>
     </image:image>
@@ -69,6 +81,10 @@
     <loc>https://dhairya-portfolio-23.vercel.app/projects</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image>
+      <image:loc>https://dhairya-portfolio-23.vercel.app/project.png</image:loc>
+      <image:title>Dhairya Sanghvi — Projects Page Banner</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://dhairya-portfolio-23.vercel.app/og-image-400kb.png</image:loc>
       <image:title>Projects — Dhairya Sanghvi &amp; TraceCyber</image:title>
     </image:image>
@@ -76,6 +92,10 @@
   <url>
     <loc>https://dhairya-portfolio-23.vercel.app/certificates</loc>
     <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://dhairya-portfolio-23.vercel.app/certificate.png</image:loc>
+      <image:title>Dhairya Sanghvi — Certificates Page Banner</image:title>
+    </image:image>
     <image:image>
       <image:loc>https://dhairya-portfolio-23.vercel.app/1789836091621.jpg</image:loc>
       <image:title>One Day Workshop on Artificial Intelligence Certificate</image:title>
@@ -94,6 +114,10 @@
   <url>
     <loc>https://dhairya-portfolio-23.vercel.app/contact</loc>
     <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://dhairya-portfolio-23.vercel.app/contact.png</image:loc>
+      <image:title>Dhairya Sanghvi — Contact Page Banner</image:title>
+    </image:image>
     <image:image>
       <image:loc>https://dhairya-portfolio-23.vercel.app/1789836994385.jpg</image:loc>
       <image:title>Dhairya Sanghvi — Contact Portrait</image:title>
