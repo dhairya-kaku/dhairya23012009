@@ -2181,6 +2181,27 @@ body.hero-ready .hero-scroll-cue {
     display: none;
   }
 
+  .stack-intro h2 {
+    font-size: clamp(2.15rem, 6vw, 3rem);
+  }
+
+  .stack-intro p {
+    font-size: 1rem;
+  }
+
+  .stack-body h3 {
+    font-size: clamp(2.1rem, 7vw, 3rem);
+  }
+
+  .stack-summary,
+  .function-list li {
+    font-size: 0.96rem;
+  }
+
+  .function-panel {
+    padding: 22px;
+  }
+
   .hero-portrait-wrap {
     height: 91svh;
     width: 118vw;
@@ -2254,6 +2275,20 @@ body.hero-ready .hero-scroll-cue {
     width: calc(100% - 28px);
   }
 
+  .stack-intro {
+    gap: 18px;
+    margin-bottom: 38px;
+  }
+
+  .stack-intro h2 {
+    font-size: clamp(1.85rem, 9vw, 2.6rem);
+  }
+
+  .stack-intro p {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
   .hero-portrait-wrap {
     height: 86svh;
     width: 132vw;
@@ -2269,12 +2304,13 @@ body.hero-ready .hero-scroll-cue {
   }
 
   .hero-title {
-    font-size: clamp(4.2rem, 21vw, 6.4rem);
+    font-size: clamp(3.6rem, 19vw, 5.2rem);
   }
 
   .hero-subtitle {
-    font-size: 1rem;
-    letter-spacing: 0.18em;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    letter-spacing: 0.14em;
   }
 
   .hero-scroll-cue {
@@ -2291,6 +2327,32 @@ body.hero-ready .hero-scroll-cue {
 
   .stack-body {
     padding: 28px;
+  }
+
+  .stack-body h3 {
+    font-size: clamp(2rem, 10vw, 2.65rem);
+  }
+
+  .stack-summary {
+    font-size: 0.94rem;
+    line-height: 1.58;
+  }
+
+  .stack-route-chip {
+    font-size: 0.68rem;
+  }
+
+  .function-panel {
+    padding: 18px;
+  }
+
+  .function-panel-title {
+    font-size: 0.65rem;
+  }
+
+  .function-list li {
+    font-size: 0.88rem;
+    line-height: 1.45;
   }
 
   .stack-card-pad {
