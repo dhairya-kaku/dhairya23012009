@@ -77,11 +77,9 @@
     const isNarrow = window.innerWidth <= 980;
     stackCards.forEach((card, i) => {
       const headerOffset = isNarrow ? 84 : 88;
-      const baseTop = isNarrow ? headerOffset : 88 + Math.min(i, 6) * 18;
+      const baseTop = isNarrow ? headerOffset : 88 + Math.min(i, 6) * 12;
       const fitsInViewport = card.offsetHeight <= vh - headerOffset - 24;
 
-      // A negative sticky top prevents tall inner-page cards from behaving correctly.
-      // Keep tall cards aligned below the header instead.
       const computedTop = fitsInViewport
         ? Math.min(baseTop, vh - card.offsetHeight - 20)
         : headerOffset;
@@ -94,19 +92,26 @@
     if (!stackCards.length || prefersReduced) return;
 
     const vh = window.innerHeight || 800;
+    const projectsPage = document.body.classList.contains("projects-page");
+
     for (let i = 0; i < stackCards.length - 1; i++) {
       const current = stackCards[i];
       const next = stackCards[i + 1];
       const nextRect = next.getBoundingClientRect();
-      const progress = Math.min(1, Math.max(0, (vh - nextRect.top) / (vh * 0.85)));
-      const scale = 1 - progress * 0.065;
-      const dim = progress * 0.24;
-      current.style.transform = `scale(${scale.toFixed(4)})`;
+      const stickyTop = parseFloat(next.style.top) || (vh * 0.12);
+      const travel = Math.max(1, vh - stickyTop);
+      const progress = Math.min(1, Math.max(0, (vh - nextRect.top) / travel));
+      const scale = projectsPage ? 1 - progress * 0.055 : 1 - progress * 0.065;
+      const lift = projectsPage ? progress * 10 : 0;
+      const dim = projectsPage ? progress * 0.18 : progress * 0.24;
+      current.style.transform = `translateY(${-lift.toFixed(2)}px) scale(${scale.toFixed(4)})`;
       current.style.setProperty("--stack-dim", dim.toFixed(3));
+      current.style.zIndex = String(i + 1);
     }
     const last = stackCards[stackCards.length - 1];
     last.style.transform = "scale(1)";
     last.style.setProperty("--stack-dim", "0");
+    last.style.zIndex = String(stackCards.length);
   }
 
   applyStickyTops();
