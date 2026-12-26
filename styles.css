@@ -178,20 +178,11 @@ textarea {
     radial-gradient(50% 45% at 50% 48%, rgba(200, 29, 46, 0.14) 0%, rgba(10, 9, 11, 0) 70%),
     #060608;
   transition: transform 0.92s var(--ease-curtain), opacity 0.55s ease;
-  animation: preloader-safety-hide 0.01s linear 4.5s forwards;
 }
 
 .preloader.is-done {
   transform: translateY(-104%);
   pointer-events: none;
-}
-
-@keyframes preloader-safety-hide {
-  to {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
 }
 
 .preloader-inner {
@@ -642,7 +633,7 @@ body.hero-ready .hero-portrait-wrap {
   z-index: 4;
   width: min(var(--container-max), calc(100% - 36px));
   text-align: center;
-  padding-bottom: clamp(40px, 6.5vh, 68px);
+  padding: 16px 16px clamp(32px, 5vh, 52px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -678,16 +669,17 @@ body.hero-ready .hero-portrait-wrap {
 
 .hero-title {
   margin: 0;
+  max-width: 100%;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(3.75rem, 13.5vw, 10.8rem);
-  line-height: 0.88;
-  letter-spacing: -0.04em;
+  font-size: clamp(2.35rem, 8.6vw, 6.6rem);
+  line-height: 0.94;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  white-space: nowrap;
-  max-width: 100%;
   color: #ffffff;
-  text-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+  text-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.92),
+    0 22px 54px rgba(0, 0, 0, 0.85);
   opacity: 0;
   transform: translateY(32px);
   transition: opacity 0.9s ease 0.22s, transform 0.95s var(--ease-expo) 0.22s;
@@ -2183,62 +2175,6 @@ body.hero-ready .hero-scroll-cue {
     display: none;
   }
 
-  .stack-intro h2 {
-    font-size: clamp(2.15rem, 6vw, 3rem);
-  }
-
-  .stack-intro p {
-    font-size: 1rem;
-  }
-
-  .stack-body h3 {
-    font-size: clamp(2.1rem, 7vw, 3rem);
-  }
-
-  .stack-summary,
-  .function-list li {
-    font-size: 0.96rem;
-  }
-
-  .function-panel {
-    padding: 22px;
-  }
-
-  .hero-portrait-wrap {
-    height: 91svh;
-    width: 118vw;
-  }
-
-  .hero-overlay {
-    width: min(var(--container-max), calc(100% - 24px));
-    padding-bottom: 52px;
-  }
-
-  .hero-title {
-    font-size: clamp(3.4rem, 12.5vw, 7.5rem);
-  }
-
-  .hero-subtitle {
-    max-width: 92%;
-    font-size: clamp(0.72rem, 1.65vw, 0.98rem);
-    line-height: 1.45;
-    letter-spacing: 0.14em;
-  }
-
-  .stack-card-pad {
-    padding: 38px;
-  }
-
-  .stack-card-pad h1,
-  .stack-card-pad h2 {
-    font-size: clamp(2.2rem, 5.2vw, 3.6rem);
-  }
-
-  .stack-card-pad .lead,
-  .stack-card-pad p {
-    font-size: 1.08rem;
-  }
-
   .menu-btn {
     display: inline-flex;
   }
@@ -2280,50 +2216,9 @@ body.hero-ready .hero-scroll-cue {
     width: calc(100% - 28px);
   }
 
-  .stack-intro {
-    gap: 18px;
-    margin-bottom: 38px;
-  }
-
-  .stack-intro h2 {
-    font-size: clamp(1.85rem, 9vw, 2.6rem);
-  }
-
-  .stack-intro p {
-    font-size: 0.95rem;
-    line-height: 1.65;
-  }
-
   .hero-portrait-wrap {
-    height: 86svh;
-    width: 132vw;
-  }
-
-  .hero-overlay {
-    width: calc(100% - 20px);
-    padding-bottom: 44px;
-  }
-
-  .hero-eyebrow {
-    font-size: 0.86rem;
-  }
-
-  .hero-title {
-    width: 100%;
-    font-size: clamp(2.8rem, 13.5vw, 4rem);
-    letter-spacing: -0.055em;
-  }
-
-  .hero-subtitle {
-    width: 94%;
-    max-width: 94%;
-    font-size: 0.66rem;
-    line-height: 1.5;
-    letter-spacing: 0.07em;
-  }
-
-  .hero-scroll-cue {
-    font-size: 0.78rem;
+    height: 78svh;
+    width: 118vw;
   }
 
   .grid-4 {
@@ -2335,49 +2230,7 @@ body.hero-ready .hero-scroll-cue {
   }
 
   .stack-body {
-    padding: 28px;
-  }
-
-  .stack-body h3 {
-    font-size: clamp(2rem, 10vw, 2.65rem);
-  }
-
-  .stack-summary {
-    font-size: 0.94rem;
-    line-height: 1.58;
-  }
-
-  .stack-route-chip {
-    font-size: 0.68rem;
-  }
-
-  .function-panel {
-    padding: 18px;
-  }
-
-  .function-panel-title {
-    font-size: 0.65rem;
-  }
-
-  .function-list li {
-    font-size: 0.88rem;
-    line-height: 1.45;
-  }
-
-  .stack-card-pad {
-    padding: 26px;
-  }
-
-  .stack-card-pad h1,
-  .stack-card-pad h2 {
-    font-size: clamp(2.35rem, 10vw, 3.2rem);
-  }
-
-  .stack-card-pad .lead,
-  .stack-card-pad p,
-  .stack-card-pad li,
-  .stack-card-pad dd {
-    font-size: 1.06rem;
+    padding: 24px;
   }
 
   .stack-chrome {
@@ -2450,17 +2303,6 @@ body.inner-page .breadcrumbs a:hover {
 .stack-deck-inner {
   gap: 18vh;
   padding-bottom: 6vh;
-}
-
-/* Projects page needs extra travel between tall sticky cards. */
-.projects-page .stack-deck-inner {
-  gap: 26vh;
-  padding-bottom: 16vh;
-}
-
-.projects-page .stack-card {
-  scroll-margin-top: 96px;
-  transform-origin: center top;
 }
 
 .stack-card-pad {
@@ -2777,70 +2619,8 @@ body.inner-page .breadcrumbs a:hover {
 }
 
 @media (max-width: 600px) {
-  .mobile-drawer {
-    width: 92vw;
-    max-width: 420px;
-    padding: 20px;
-  }
-
-  .drawer-close {
-    width: 48px;
-    height: 48px;
-    font-size: 1.7rem;
-  }
-
-  .drawer-nav {
-    gap: 10px;
-  }
-
-  .drawer-nav a {
-    min-height: 54px;
-    display: flex;
-    align-items: center;
-    padding: 15px 18px;
-    font-size: 1.02rem;
-    letter-spacing: 0.12em;
-  }
-
   .stack-card-pad {
-    padding: 30px 26px;
-  }
-
-  .stack-card-pad h1,
-  .stack-card-pad h2 {
-    font-size: clamp(2.55rem, 11.5vw, 3.5rem);
-  }
-
-  .stack-card-pad .lead,
-  .stack-card-pad p,
-  .stack-card-pad li,
-  .stack-card-pad dd,
-  .stack-card-pad dt,
-  .stack-card-pad .section-note {
-    font-size: 1.12rem;
-  }
-
-  .stack-card,
-  .info-card,
-  .mini-box,
-  .channel-card,
-  .project-card,
-  .certificate-card,
-  .education-card,
-  .contact-card {
-    border-radius: 26px;
-  }
-
-  .grid-4,
-  .grid-3,
-  .grid-2 {
-    gap: 20px;
-  }
-
-  .info-card,
-  .mini-box,
-  .channel-card {
-    padding: 24px;
+    padding: 22px;
   }
 
   .error-dir-grid {
@@ -2878,5 +2658,583 @@ body.inner-page .breadcrumbs a:hover {
   .footer-inner {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+}
+
+
+/* ==========================================================================
+   V8: Footer Direct APK Button (Chrome URL), Welcome Toast (DS Logo Badge),
+   and Complete All-Device Media Queries
+   ========================================================================== */
+
+.footer-apk-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--accent-crimson);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -8px rgba(200, 29, 46, 0.65);
+  transition: transform 0.22s var(--ease-expo), background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.footer-apk-btn img {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+}
+
+.footer-apk-btn:hover,
+.footer-apk-btn:focus-visible {
+  background: #a51624;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 14px 28px -8px rgba(200, 29, 46, 0.78);
+  color: #ffffff !important;
+}
+
+/* Smooth safe-area header/footer padding for notched devices */
+.site-header {
+  padding-top: env(safe-area-inset-top);
+  height: calc(var(--header-h) + env(safe-area-inset-top));
+}
+
+.site-footer {
+  padding-bottom: calc(clamp(44px, 6vw, 64px) + env(safe-area-inset-bottom));
+}
+
+/* Ensure stack-card never gets clipped vertically on any screen */
+.stack-card {
+  transform: translate3d(0, 0, 0) scale(1);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Large Desktops (>= 1440px) */
+@media (min-width: 1440px) {
+  :root {
+    --container-max: 1260px;
+  }
+
+  .hero-portrait-wrap {
+    height: min(92svh, 960px);
+  }
+}
+
+/* Standard Laptops (<= 1200px) */
+@media (max-width: 1200px) {
+  .container {
+    width: min(var(--container-max), calc(100% - 36px));
+  }
+
+  .stack-body {
+    padding: clamp(24px, 3.6vw, 44px);
+  }
+}
+
+/* Tablets Landscape & Small Laptops (<= 980px) */
+@media (max-width: 980px) {
+  .hero-bg-word {
+    top: 22%;
+    font-size: clamp(4rem, 18vw, 11rem);
+  }
+
+  .hero-portrait-wrap {
+    height: min(86svh, 760px);
+    width: min(100vw, 760px);
+  }
+
+  .stack-deck {
+    gap: 14vh;
+  }
+
+  .stack-deck-inner {
+    gap: 11vh;
+  }
+}
+
+/* Tablets Portrait (<= 768px) */
+@media (max-width: 768px) {
+  :root {
+    --header-h: 68px;
+  }
+
+  .stack-card {
+    border-radius: 24px;
+  }
+
+  .page-hero-card,
+  .surface-card {
+    border-radius: 22px;
+  }
+
+  .project-showcase {
+    min-height: 250px;
+    padding: 22px;
+  }
+
+  .facts-dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Large Phones (<= 600px) */
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .brand-name {
+    font-size: 0.88rem;
+  }
+
+  .brand-sub {
+    font-size: 0.58rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.1rem, 12vw, 4.4rem);
+    letter-spacing: 0.02em;
+  }
+
+  .hero-subtitle {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+  }
+
+  .hero-portrait-wrap {
+    height: 76svh;
+    width: 116vw;
+  }
+
+  .stack-deck {
+    gap: 10vh;
+  }
+
+  .stack-deck-inner {
+    gap: 9vh;
+  }
+
+  .stack-body,
+  .stack-card-pad {
+    padding: 20px;
+  }
+
+  .function-panel {
+    padding: 18px;
+  }
+
+  .facts-dl {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-row .btn {
+    width: 100%;
+  }
+
+  .footer-apk-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Compact Phones (<= 440px) */
+@media (max-width: 440px) {
+  .hero-portrait-wrap {
+    height: 72svh;
+    width: 124vw;
+  }
+
+  .hero-overlay {
+    padding-bottom: 32px;
+  }
+
+  .stack-body h3,
+  .stack-card-pad h2 {
+    font-size: 1.65rem;
+  }
+
+  .channel-card {
+    padding: 16px;
+  }
+}
+
+/* Extra Small Phones (<= 360px) */
+@media (max-width: 360px) {
+  .hero-title {
+    font-size: clamp(1.85rem, 11vw, 2.45rem);
+    letter-spacing: 0.02em;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .btn {
+    padding: 12px 18px;
+    font-size: 0.72rem;
+  }
+}
+
+/* Short Viewport Heights (Landscape Phones / Compact Laptops) */
+@media (max-height: 680px) {
+  .hero-stage {
+    min-height: 100svh;
+  }
+
+  .hero-portrait-wrap {
+    height: 82svh;
+  }
+
+  .hero-overlay {
+    padding-bottom: 24px;
+  }
+
+  .hero-scroll-cue {
+    margin-top: 14px;
+  }
+}
+
+/* Prevent sticky hover artifacts on touch devices */
+@media (hover: none) {
+  .info-card:hover,
+  .project-showcase:hover,
+  .channel-card:hover,
+  .btn:hover {
+    transform: none;
+  }
+}
+
+
+/* ==========================================================================
+   V16: Stable Notch Shape + Vertical Links on Mobile
+   ========================================================================== */
+
+.site-header-notch {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: auto;
+  padding: max(12px, env(safe-area-inset-top)) 14px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 0 !important;
+  pointer-events: none;
+  z-index: 1200;
+}
+
+.notch-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.dynamic-notch {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+  width: max-content;
+  max-width: min(760px, calc(100vw - 24px));
+  background: rgba(10, 9, 13, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 28px;
+  padding: 6px 8px;
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  transition:
+    padding 0.3s var(--ease-expo),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.3s var(--ease-expo);
+}
+
+.notch-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 12px;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  white-space: nowrap;
+  font: inherit;
+  min-height: 36px;
+}
+
+.notch-pill:focus-visible {
+  outline: 2px solid var(--accent-crimson-bright);
+  outline-offset: 2px;
+}
+
+.notch-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-crimson-bright);
+  box-shadow: 0 0 10px rgba(230, 57, 70, 0.85);
+  flex-shrink: 0;
+}
+
+.notch-logo {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #000000;
+  flex-shrink: 0;
+}
+
+.notch-title {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.notch-current {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: rgba(247, 245, 242, 0.78);
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* Collapsed links container */
+.notch-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  pointer-events: none;
+  transition:
+    max-height 0.34s var(--ease-expo),
+    opacity 0.22s ease,
+    padding 0.28s var(--ease-expo),
+    margin 0.28s var(--ease-expo);
+}
+
+/* Keep border-radius fixed at 28px so toggling/clicking never snaps or morphs the container shape */
+.dynamic-notch.is-open,
+.dynamic-notch:focus-within {
+  padding: 8px 12px 12px;
+  background: rgba(12, 11, 16, 0.97);
+  border-color: rgba(200, 29, 46, 0.45);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.68),
+    0 0 28px rgba(200, 29, 46, 0.16);
+}
+
+.dynamic-notch.is-open .notch-links,
+.dynamic-notch:focus-within .notch-links {
+  max-height: 460px;
+  opacity: 1;
+  padding: 10px 4px 2px;
+  margin-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  pointer-events: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dynamic-notch:hover {
+    padding: 8px 12px 12px;
+    background: rgba(12, 11, 16, 0.97);
+    border-color: rgba(200, 29, 46, 0.45);
+    box-shadow:
+      0 24px 64px rgba(0, 0, 0, 0.68),
+      0 0 28px rgba(200, 29, 46, 0.16);
+  }
+
+  .dynamic-notch:hover .notch-links {
+    max-height: 460px;
+    opacity: 1;
+    padding: 10px 4px 2px;
+    margin-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    pointer-events: auto;
+  }
+}
+
+.notch-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(247, 245, 242, 0.84);
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.04);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.notch-link:hover,
+.notch-link:focus-visible {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.notch-link[aria-current="page"] {
+  color: #ffffff;
+  background: var(--accent-crimson);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 18px -6px rgba(200, 29, 46, 0.75);
+}
+
+/* Tablet & Compact Desktop (<= 768px) */
+@media (max-width: 768px) {
+  .site-header-notch {
+    padding: max(10px, env(safe-area-inset-top)) 12px 0;
+  }
+
+  .dynamic-notch {
+    max-width: calc(100vw - 24px);
+  }
+
+  .notch-pill {
+    gap: 8px;
+    padding: 5px 10px;
+  }
+
+  .notch-title {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+  }
+
+  .notch-current {
+    font-size: 0.64rem;
+    padding: 3px 8px;
+  }
+}
+
+/* Mobile View (<= 640px) — Vertical single-column links */
+@media (max-width: 640px) {
+  .site-header-notch {
+    padding: max(10px, env(safe-area-inset-top)) 10px 0;
+  }
+
+  .dynamic-notch {
+    width: calc(100vw - 20px);
+    max-width: calc(100vw - 20px);
+    border-radius: 24px;
+    padding: 6px 10px;
+  }
+
+  .dynamic-notch.is-open,
+  .dynamic-notch:focus-within {
+    width: calc(100vw - 20px);
+    padding: 8px 10px 12px;
+  }
+
+  .dynamic-notch.is-open .notch-links,
+  .dynamic-notch:focus-within .notch-links {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    max-height: 460px;
+    width: 100%;
+  }
+
+  .notch-link {
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 14px;
+    font-size: 0.72rem;
+    border-radius: 12px;
+  }
+}
+
+/* Very Small Phones (<= 380px) */
+@media (max-width: 380px) {
+  .notch-pill {
+    gap: 6px;
+    padding: 5px 8px;
+  }
+
+  .notch-logo {
+    width: 20px;
+    height: 20px;
+  }
+
+  .notch-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+
+  .notch-current {
+    font-size: 0.6rem;
+    padding: 3px 6px;
+  }
+
+  .notch-link {
+    font-size: 0.68rem;
+    padding: 9px 12px;
+  }
+}
+
+/* Short Landscape Viewports (<= 520px tall) */
+@media (max-height: 520px) {
+  .site-header-notch {
+    padding-top: max(6px, env(safe-area-inset-top));
+  }
+
+  .dynamic-notch.is-open .notch-links,
+  .dynamic-notch:focus-within .notch-links {
+    max-height: 60vh;
+    overflow-y: auto;
   }
 }

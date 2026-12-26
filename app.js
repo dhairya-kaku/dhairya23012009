@@ -15,18 +15,9 @@
 
   if (preloader && !prefersReduced) {
     window.setTimeout(finishPreloader, 1850);
-    window.addEventListener(
-      "load",
-      () => window.setTimeout(finishPreloader, 1500),
-      { once: true }
-    );
-    window.addEventListener(
-      "pageshow",
-      (event) => {
-        if (event.persisted) finishPreloader();
-      }
-    );
-    window.setTimeout(finishPreloader, 5000);
+    window.addEventListener("load", () => window.setTimeout(finishPreloader, 1500), {
+      once: true
+    });
   } else {
     finishPreloader();
   }
@@ -43,7 +34,7 @@
       progressBar.style.width = (height > 0 ? (top / height) * 100 : 0) + "%";
     }
     if (header) {
-      header.classList.toggle("is-scrolled", top > 48);
+      header.classList.toggle("is-scrolled", top > 40);
     }
   }
 
@@ -60,7 +51,7 @@
           obs.unobserve(entry.target);
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
+      { threshold: 0.06, rootMargin: "0px 0px -3% 0px" }
     );
     revealItems.forEach((el) => observer.observe(el));
   } else {
@@ -71,19 +62,35 @@
   const stackCards = Array.from(document.querySelectorAll(".stack-card"));
   let ticking = false;
 
-  function applyStickyTops() {
-    if (!stackCards.length || prefersReduced) return;
-    const vh = window.innerHeight || 800;
-    const isNarrow = window.innerWidth <= 980;
-    stackCards.forEach((card, i) => {
-      const headerOffset = isNarrow ? 84 : 88;
-      const baseTop = isNarrow ? headerOffset : 88 + Math.min(i, 6) * 12;
-      const fitsInViewport = card.offsetHeight <= vh - headerOffset - 24;
+  function getViewportHeight() {
+    return (window.visualViewport && window.visualViewport.height) || window.innerHeight || 800;
+  }
 
-      const computedTop = fitsInViewport
-        ? Math.min(baseTop, vh - card.offsetHeight - 20)
-        : headerOffset;
-      card.style.top = `${Math.max(headerOffset, computedTop)}px`;
+  function applyStickyTops() {
+    if (!stackCards.length) return;
+    if (prefersReduced) {
+      stackCards.forEach((card) => {
+        card.style.top = "";
+        card.style.transform = "";
+        card.style.setProperty("--stack-dim", "0");
+      });
+      return;
+    }
+
+    const vh = getViewportHeight();
+    const headerH = header ? header.offsetHeight : 76;
+    const isNarrow = window.innerWidth <= 980;
+    const isShort = vh <= 680;
+    const step = isShort ? 10 : isNarrow ? 12 : 16;
+
+    stackCards.forEach((card, i) => {
+      const baseTop = headerH + (isNarrow ? 12 : 16) + Math.min(i, 6) * step;
+      const cardH = card.getBoundingClientRect().height || card.offsetHeight || 0;
+      const bottomMargin = isNarrow ? 14 : 20;
+      // If a card is taller than the viewport, allow it to scroll down so its bottom edge is reachable before sticking
+      const maxTop = vh - cardH - bottomMargin;
+      const computedTop = cardH + baseTop + bottomMargin > vh ? Math.min(baseTop, maxTop) : baseTop;
+      card.style.top = `${Math.round(computedTop)}px`;
     });
   }
 
@@ -91,31 +98,30 @@
     ticking = false;
     if (!stackCards.length || prefersReduced) return;
 
-    const vh = window.innerHeight || 800;
-    const projectsPage = document.body.classList.contains("projects-page");
-
+    const vh = getViewportHeight();
     for (let i = 0; i < stackCards.length - 1; i++) {
       const current = stackCards[i];
       const next = stackCards[i + 1];
       const nextRect = next.getBoundingClientRect();
-      const stickyTop = parseFloat(next.style.top) || (vh * 0.12);
-      const travel = Math.max(1, vh - stickyTop);
-      const progress = Math.min(1, Math.max(0, (vh - nextRect.top) / travel));
-      const scale = projectsPage ? 1 - progress * 0.055 : 1 - progress * 0.065;
-      const lift = projectsPage ? progress * 10 : 0;
-      const dim = projectsPage ? progress * 0.18 : progress * 0.24;
-      current.style.transform = `translateY(${-lift.toFixed(2)}px) scale(${scale.toFixed(4)})`;
+      // Smoothly scale down & dim the underlying card as the next card slides upward over it
+      const progress = Math.min(1, Math.max(0, (vh - nextRect.top) / (vh * 0.9)));
+      const scale = 1 - progress * 0.058;
+      const translateY = -progress * 10;
+      const dim = progress * 0.24;
+      current.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
       current.style.setProperty("--stack-dim", dim.toFixed(3));
-      current.style.zIndex = String(i + 1);
     }
     const last = stackCards[stackCards.length - 1];
-    last.style.transform = "scale(1)";
+    last.style.transform = "translate3d(0, 0, 0) scale(1)";
     last.style.setProperty("--stack-dim", "0");
-    last.style.zIndex = String(stackCards.length);
   }
 
-  applyStickyTops();
-  updateStackCards();
+  function refreshStack() {
+    applyStickyTops();
+    updateStackCards();
+  }
+
+  refreshStack();
 
   window.addEventListener(
     "scroll",
@@ -128,43 +134,42 @@
     },
     { passive: true }
   );
-  window.addEventListener(
-    "resize",
-    () => {
-      applyStickyTops();
-      updateStackCards();
-    },
-    { passive: true }
-  );
-  window.addEventListener(
-    "load",
-    () => {
-      applyStickyTops();
-      updateStackCards();
-    },
-    { once: true }
-  );
+  window.addEventListener("resize", refreshStack, { passive: true });
+  window.addEventListener("orientationchange", () => window.setTimeout(refreshStack, 150), { passive: true });
+  window.addEventListener("load", refreshStack, { once: true });
 
-  // 5. Mobile Navigation Drawer
-  const menuBtn = document.getElementById("menuBtn");
-  const drawer = document.getElementById("mobileDrawer");
-  const backdrop = document.getElementById("drawerBackdrop");
-  const closeBtn = document.getElementById("drawerClose");
-
-  function setDrawer(open) {
-    if (!menuBtn || !drawer || !backdrop) return;
-    drawer.classList.toggle("open", open);
-    drawer.setAttribute("aria-hidden", String(!open));
-    backdrop.classList.toggle("hidden", !open);
-    menuBtn.setAttribute("aria-expanded", String(open));
-    if (open && closeBtn) closeBtn.focus();
-    else if (!open) menuBtn.focus({ preventScroll: true });
+  if ("ResizeObserver" in window && stackCards.length) {
+    const ro = new ResizeObserver(() => {
+      window.requestAnimationFrame(refreshStack);
+    });
+    stackCards.forEach((card) => ro.observe(card));
   }
 
-  if (menuBtn && drawer && backdrop) {
-    menuBtn.addEventListener("click", () => setDrawer(!drawer.classList.contains("open")));
-    if (closeBtn) closeBtn.addEventListener("click", () => setDrawer(false));
-    backdrop.addEventListener("click", () => setDrawer(false));
+  // 5. Dynamic Island Notch Navigation (Desktop hover + Mobile tap + Escape/outside click)
+  const notch = document.getElementById("dynamicNotch");
+  const notchToggle = document.getElementById("notchToggle");
+
+  function setNotch(open) {
+    if (!notch || !notchToggle) return;
+    notch.classList.toggle("is-open", open);
+    notchToggle.setAttribute("aria-expanded", String(open));
+  }
+
+  if (notch && notchToggle) {
+    notchToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setNotch(!notch.classList.contains("is-open"));
+    });
+
+    notch.addEventListener("mouseleave", () => {
+      if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
+        setNotch(false);
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!notch.contains(e.target)) setNotch(false);
+    });
   }
 
   // 6. Interactive 3D Flip Cards (about.html)
@@ -219,7 +224,7 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (certModal && !certModal.classList.contains("hidden")) closeCertModal();
-      if (drawer && drawer.classList.contains("open")) setDrawer(false);
+      if (notch && notch.classList.contains("is-open")) setNotch(false);
     }
   });
 
@@ -244,7 +249,34 @@
     });
   }
 
-  // 9. Service Worker Registration
+  // 9. Footer Direct APK / App Download Button (Chrome URL + beforeinstallprompt)
+  let deferredPrompt = null;
+  const apkBtn = document.getElementById("apkDownloadBtn");
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+  });
+
+  if (apkBtn) {
+    apkBtn.addEventListener("click", (e) => {
+      if (deferredPrompt) {
+        e.preventDefault();
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice
+          .then(() => {
+            deferredPrompt = null;
+          })
+          .catch(() => {});
+      }
+    });
+  }
+
+  // 10. Service Worker Registration
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("/sw.js").catch(() => {});

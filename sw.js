@@ -1,23 +1,25 @@
-const CACHE_NAME = "dhairya-portfolio-v12";
+const CACHE_NAME = "dhairya-portfolio-v21";
 
 const CORE_ASSETS = [
-  "/",
-  "/about",
-  "/education",
-  "/projects",
-  "/certificates",
-  "/contact",
-  "/404.html",
-  "/styles.css",
-  "/app.js",
-  "/site.webmanifest",
-  "/icon-512.png",
-  "/icon-192.png",
-  "/favicon.png",
-  "/hero-dhairya.webp",
-  "/dhairya.png",
-  "/1789836994385.jpg",
-  "/og-image-300kb.webp"
+  "./",
+  "./index.html",
+  "./about.html",
+  "./education.html",
+  "./projects.html",
+  "./certificates.html",
+  "./contact.html",
+  "./404.html",
+  "./styles.css",
+  "./noscript.css",
+  "./app.js",
+  "./site.webmanifest",
+  "./icon-512.png",
+  "./icon-192.png",
+  "./favicon.png",
+  "./hero-dhairya.webp",
+  "./dhairya.png",
+  "./1789836994385.jpg",
+  "./og-image-300kb.webp"
 ];
 
 async function cacheSameOriginResponse(request, response) {
@@ -34,9 +36,16 @@ async function cacheSameOriginResponse(request, response) {
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(CORE_ASSETS.map((asset) => cache.add(asset)))
-    )
+    caches.open(CACHE_NAME).then(async (cache) => {
+      for (const asset of CORE_ASSETS) {
+        try {
+          const resp = await fetch(asset, { cache: "no-cache" });
+          if (resp && resp.ok) {
+            await cache.put(asset, resp);
+          }
+        } catch (_) {}
+      }
+    })
   );
   self.skipWaiting();
 });
@@ -67,7 +76,8 @@ self.addEventListener("fetch", (event) => {
         .catch(async () => {
           return (
             (await caches.match(event.request)) ||
-            (await caches.match("/")) ||
+            (await caches.match("./index.html")) ||
+            (await caches.match("./")) ||
             Response.error()
           );
         })

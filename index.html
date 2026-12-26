@@ -13,7 +13,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self' https:; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;"
+      content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;"
     />
 
     <!-- Primary SEO Meta Tags -->
@@ -443,12 +443,11 @@
     <!-- Fonts, Preloads & Stylesheet -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="image" href="dhairya.png" type="image/png" fetchpriority="high" />
     <link
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=202612261554" />
+    <link rel="stylesheet" href="styles.css" />
   </head>
 
   <body class="home-page is-preloading">
@@ -471,60 +470,38 @@
       </div>
     </div>
 
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="index.html" aria-label="Dhairya Sanghvi Home">
-          <span class="brand-mark">
-            <img src="icon-192.png" alt="DS Portfolio Logo" width="40" height="40" decoding="async" />
-          </span>
-          <span class="brand-text">
-            <span class="brand-name">DHAIRYA</span>
-            <span class="brand-sub">B.Voc IT &middot; Cyber Security</span>
-          </span>
-        </a>
-
-        <nav class="desktop-nav" aria-label="Primary navigation">
-          <a class="nav-link" href="index.html" aria-current="page">Home</a>
-          <a class="nav-link" href="about.html">About</a>
-          <a class="nav-link" href="projects.html">Projects</a>
-          <a class="nav-link" href="certificates.html">Certificates</a>
-          <a class="nav-link" href="education.html">Education</a>
-          <a class="nav-link" href="contact.html">Contact</a>
-        </nav>
-
-        <button
-          id="menuBtn"
-          type="button"
-          class="menu-btn"
-          aria-label="Open navigation menu"
-          aria-controls="mobileDrawer"
-          aria-expanded="false"
+    <header class="site-header site-header-notch">
+      <div class="notch-wrapper">
+        <div
+          id="dynamicNotch"
+          class="dynamic-notch"
+          data-notch
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-        </button>
+          <button
+            id="notchToggle"
+            type="button"
+            class="notch-pill"
+            aria-expanded="false"
+            aria-controls="notchLinks"
+            aria-label="Toggle navigation links"
+          >
+            <span class="notch-dot" aria-hidden="true"></span>
+            <img class="notch-logo" src="icon-192.png" alt="DS Logo" width="22" height="22" decoding="async" />
+            <span class="notch-title">DHAIRYA</span>
+            <span class="notch-current">Home</span>
+          </button>
+
+          <nav id="notchLinks" class="notch-links" aria-label="Primary navigation">
+            <a class="notch-link" href="index.html" aria-current="page">Home</a>
+          <a class="notch-link" href="about.html">About</a>
+          <a class="notch-link" href="projects.html">Projects</a>
+          <a class="notch-link" href="certificates.html">Certificates</a>
+          <a class="notch-link" href="education.html">Education</a>
+          <a class="notch-link" href="contact.html">Contact</a>
+          </nav>
+        </div>
       </div>
     </header>
-
-    <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
-    <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true" aria-label="Mobile navigation">
-      <div class="drawer-head">
-        <span class="brand-name">DHAIRYA</span>
-        <button id="drawerClose" type="button" class="drawer-close" aria-label="Close navigation menu">&times;</button>
-      </div>
-      <nav class="drawer-nav" aria-label="Mobile links">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="about.html">About</a>
-        <a href="projects.html">Projects</a>
-        <a href="certificates.html">Certificates</a>
-        <a href="education.html">Education</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-      <div class="drawer-foot">
-        <a class="btn btn-accent btn-block" href="resume.pdf" download="Dhairya-Sanghvi-Resume.pdf">Download Resume &darr;</a>
-      </div>
-    </aside>
 
     <main id="main-content">
       <!-- Full-Screen Editorial Hero (Black Suit & Red Tie Portrait) -->
@@ -773,7 +750,7 @@
                     <li><span class="fn-bullet">02</span><span>Viewport-aware stack scroll animation across every HTML page</span></li>
                     <li><span class="fn-bullet">03</span><span>IntersectionObserver scroll reveals with reduced-motion check</span></li>
                     <li><span class="fn-bullet">04</span><span>Slide-out mobile drawer, skip link &amp; keyboard Escape handling</span></li>
-                    <li><span class="fn-bullet">05</span><span>Offline Service Worker v12, PWA manifest &amp; strict CSP setup</span></li>
+                    <li><span class="fn-bullet">05</span><span>Offline Service Worker v21, PWA manifest &amp; strict CSP setup</span></li>
                   </ul>
                 </div>
               </div>
@@ -813,10 +790,20 @@
             <a href="https://www.linkedin.com/in/dhairya-sanghvi-ab1aa63b0/" target="_blank" rel="noopener noreferrer me">LinkedIn</a>
             <a href="resume.pdf" download="Dhairya-Sanghvi-Resume.pdf" type="application/pdf">Resume (PDF)</a>
           </nav>
+          <a
+            id="apkDownloadBtn"
+            class="footer-apk-btn"
+            href="intent://dhairya-portfolio-23.vercel.app/#Intent;scheme=https;package=com.android.chrome;end"
+            data-chrome-url="https://dhairya-portfolio-23.vercel.app/"
+            aria-label="Download or install Dhairya Sanghvi App via Chrome"
+          >
+            <img src="icon-192.png" alt="DS Logo" width="20" height="20" loading="lazy" decoding="async" />
+            <span>Download App (APK)</span>
+          </a>
         </div>
       </div>
     </footer>
 
-    <script src="app.js?v=202612261554" defer></script>
+    <script src="app.js" defer></script>
   </body>
 </html>
