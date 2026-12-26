@@ -2181,6 +2181,24 @@ body.hero-ready .hero-scroll-cue {
     display: none;
   }
 
+  .hero-portrait-wrap {
+    height: 96svh;
+    width: 125vw;
+  }
+
+  .hero-overlay {
+    width: min(var(--container-max), calc(100% - 24px));
+    padding-bottom: 52px;
+  }
+
+  .hero-title {
+    font-size: clamp(4.5rem, 16vw, 8.2rem);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(0.86rem, 2vw, 1.05rem);
+  }
+
   .menu-btn {
     display: inline-flex;
   }
@@ -2223,8 +2241,30 @@ body.hero-ready .hero-scroll-cue {
   }
 
   .hero-portrait-wrap {
-    height: 78svh;
-    width: 118vw;
+    height: 92svh;
+    width: 145vw;
+  }
+
+  .hero-overlay {
+    width: calc(100% - 20px);
+    padding-bottom: 44px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.78rem;
+  }
+
+  .hero-title {
+    font-size: clamp(3.8rem, 19vw, 5.8rem);
+  }
+
+  .hero-subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 0.18em;
+  }
+
+  .hero-scroll-cue {
+    font-size: 0.72rem;
   }
 
   .grid-4 {
