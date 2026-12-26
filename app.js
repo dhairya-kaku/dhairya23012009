@@ -15,9 +15,19 @@
 
   if (preloader && !prefersReduced) {
     window.setTimeout(finishPreloader, 1850);
-    window.addEventListener("load", () => window.setTimeout(finishPreloader, 1500), {
-      once: true
-    });
+    window.addEventListener(
+      "load",
+      () => window.setTimeout(finishPreloader, 1500),
+      { once: true }
+    );
+    window.addEventListener(
+      "pageshow",
+      (event) => {
+        if (event.persisted) finishPreloader();
+      },
+      { once: true }
+    );
+    window.setTimeout(finishPreloader, 5000);
   } else {
     finishPreloader();
   }

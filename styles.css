@@ -178,11 +178,20 @@ textarea {
     radial-gradient(50% 45% at 50% 48%, rgba(200, 29, 46, 0.14) 0%, rgba(10, 9, 11, 0) 70%),
     #060608;
   transition: transform 0.92s var(--ease-curtain), opacity 0.55s ease;
+  animation: preloader-safety-hide 0.01s linear 4.5s forwards;
 }
 
 .preloader.is-done {
   transform: translateY(-104%);
   pointer-events: none;
+}
+
+@keyframes preloader-safety-hide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
 .preloader-inner {

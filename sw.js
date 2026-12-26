@@ -1,4 +1,4 @@
-const CACHE_NAME = "dhairya-portfolio-v13";
+const CACHE_NAME = "dhairya-portfolio-v14";
 
 const CORE_ASSETS = [
   "/",
@@ -9,8 +9,8 @@ const CORE_ASSETS = [
   "/contact",
   "/apk",
   "/404.html",
-  "/styles.css?v=13",
-  "/app.js",
+  "/styles.css?v=14",
+  "/app.js?v=14",
   "/site.webmanifest",
   "/icon-512.png",
   "/icon-192.png",
