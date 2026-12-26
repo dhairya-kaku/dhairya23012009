@@ -76,11 +76,16 @@
     const vh = window.innerHeight || 800;
     const isNarrow = window.innerWidth <= 980;
     stackCards.forEach((card, i) => {
-      const baseTop = isNarrow ? 84 : 88 + Math.min(i, 6) * 18;
-      // Ensure tall cards on mobile/short laptops scroll to their bottom before sticking!
-      const maxTop = vh - card.offsetHeight - 20;
-      const computedTop = Math.min(baseTop, maxTop);
-      card.style.top = `${computedTop}px`;
+      const headerOffset = isNarrow ? 84 : 88;
+      const baseTop = isNarrow ? headerOffset : 88 + Math.min(i, 6) * 18;
+      const fitsInViewport = card.offsetHeight <= vh - headerOffset - 24;
+
+      // A negative sticky top prevents tall inner-page cards from behaving correctly.
+      // Keep tall cards aligned below the header instead.
+      const computedTop = fitsInViewport
+        ? Math.min(baseTop, vh - card.offsetHeight - 20)
+        : headerOffset;
+      card.style.top = `${Math.max(headerOffset, computedTop)}px`;
     });
   }
 

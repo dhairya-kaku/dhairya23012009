@@ -2452,6 +2452,16 @@ body.inner-page .breadcrumbs a:hover {
   padding-bottom: 6vh;
 }
 
+/* Projects page needs extra travel between tall sticky cards. */
+.projects-page .stack-deck-inner {
+  gap: 22vh;
+  padding-bottom: 12vh;
+}
+
+.projects-page .stack-card {
+  scroll-margin-top: 96px;
+}
+
 .stack-card-pad {
   position: relative;
   z-index: 1;
