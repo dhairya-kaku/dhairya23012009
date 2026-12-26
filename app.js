@@ -24,8 +24,7 @@
       "pageshow",
       (event) => {
         if (event.persisted) finishPreloader();
-      },
-      { once: true }
+      }
     );
     window.setTimeout(finishPreloader, 5000);
   } else {
