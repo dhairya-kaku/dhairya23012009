@@ -2182,8 +2182,8 @@ body.hero-ready .hero-scroll-cue {
   }
 
   .hero-portrait-wrap {
-    height: 96svh;
-    width: 125vw;
+    height: 91svh;
+    width: 118vw;
   }
 
   .hero-overlay {
@@ -2192,11 +2192,25 @@ body.hero-ready .hero-scroll-cue {
   }
 
   .hero-title {
-    font-size: clamp(4.5rem, 16vw, 8.2rem);
+    font-size: clamp(5rem, 18vw, 9rem);
   }
 
   .hero-subtitle {
-    font-size: clamp(0.86rem, 2vw, 1.05rem);
+    font-size: clamp(0.98rem, 2.2vw, 1.16rem);
+  }
+
+  .stack-card-pad {
+    padding: 38px;
+  }
+
+  .stack-card-pad h1,
+  .stack-card-pad h2 {
+    font-size: clamp(2.2rem, 5.2vw, 3.6rem);
+  }
+
+  .stack-card-pad .lead,
+  .stack-card-pad p {
+    font-size: 1.08rem;
   }
 
   .menu-btn {
@@ -2241,8 +2255,8 @@ body.hero-ready .hero-scroll-cue {
   }
 
   .hero-portrait-wrap {
-    height: 92svh;
-    width: 145vw;
+    height: 86svh;
+    width: 132vw;
   }
 
   .hero-overlay {
@@ -2251,20 +2265,20 @@ body.hero-ready .hero-scroll-cue {
   }
 
   .hero-eyebrow {
-    font-size: 0.78rem;
+    font-size: 0.86rem;
   }
 
   .hero-title {
-    font-size: clamp(3.8rem, 19vw, 5.8rem);
+    font-size: clamp(4.2rem, 21vw, 6.4rem);
   }
 
   .hero-subtitle {
-    font-size: 0.9rem;
+    font-size: 1rem;
     letter-spacing: 0.18em;
   }
 
   .hero-scroll-cue {
-    font-size: 0.72rem;
+    font-size: 0.78rem;
   }
 
   .grid-4 {
@@ -2276,7 +2290,23 @@ body.hero-ready .hero-scroll-cue {
   }
 
   .stack-body {
-    padding: 24px;
+    padding: 28px;
+  }
+
+  .stack-card-pad {
+    padding: 26px;
+  }
+
+  .stack-card-pad h1,
+  .stack-card-pad h2 {
+    font-size: clamp(2.35rem, 10vw, 3.2rem);
+  }
+
+  .stack-card-pad .lead,
+  .stack-card-pad p,
+  .stack-card-pad li,
+  .stack-card-pad dd {
+    font-size: 1.06rem;
   }
 
   .stack-chrome {
