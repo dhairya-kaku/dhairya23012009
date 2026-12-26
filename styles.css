@@ -684,6 +684,8 @@ body.hero-ready .hero-portrait-wrap {
   line-height: 0.88;
   letter-spacing: -0.04em;
   text-transform: uppercase;
+  white-space: nowrap;
+  max-width: 100%;
   color: #ffffff;
   text-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
   opacity: 0;
@@ -2213,11 +2215,14 @@ body.hero-ready .hero-scroll-cue {
   }
 
   .hero-title {
-    font-size: clamp(5rem, 18vw, 9rem);
+    font-size: clamp(3.8rem, 14vw, 8rem);
   }
 
   .hero-subtitle {
-    font-size: clamp(0.98rem, 2.2vw, 1.16rem);
+    max-width: 92%;
+    font-size: clamp(0.78rem, 1.8vw, 1.05rem);
+    line-height: 1.45;
+    letter-spacing: 0.16em;
   }
 
   .stack-card-pad {
@@ -2304,13 +2309,17 @@ body.hero-ready .hero-scroll-cue {
   }
 
   .hero-title {
-    font-size: clamp(3.6rem, 19vw, 5.2rem);
+    width: 100%;
+    font-size: clamp(3.1rem, 16vw, 4.4rem);
+    letter-spacing: -0.055em;
   }
 
   .hero-subtitle {
-    font-size: 0.88rem;
-    line-height: 1.45;
-    letter-spacing: 0.14em;
+    width: 94%;
+    max-width: 94%;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    letter-spacing: 0.09em;
   }
 
   .hero-scroll-cue {
