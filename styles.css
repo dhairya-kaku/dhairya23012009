@@ -2695,8 +2695,70 @@ body.inner-page .breadcrumbs a:hover {
 }
 
 @media (max-width: 600px) {
+  .mobile-drawer {
+    width: 92vw;
+    max-width: 420px;
+    padding: 20px;
+  }
+
+  .drawer-close {
+    width: 48px;
+    height: 48px;
+    font-size: 1.7rem;
+  }
+
+  .drawer-nav {
+    gap: 10px;
+  }
+
+  .drawer-nav a {
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    padding: 15px 18px;
+    font-size: 1.02rem;
+    letter-spacing: 0.12em;
+  }
+
   .stack-card-pad {
-    padding: 22px;
+    padding: 30px 26px;
+  }
+
+  .stack-card-pad h1,
+  .stack-card-pad h2 {
+    font-size: clamp(2.55rem, 11.5vw, 3.5rem);
+  }
+
+  .stack-card-pad .lead,
+  .stack-card-pad p,
+  .stack-card-pad li,
+  .stack-card-pad dd,
+  .stack-card-pad dt,
+  .stack-card-pad .section-note {
+    font-size: 1.12rem;
+  }
+
+  .stack-card,
+  .info-card,
+  .mini-box,
+  .channel-card,
+  .project-card,
+  .certificate-card,
+  .education-card,
+  .contact-card {
+    border-radius: 26px;
+  }
+
+  .grid-4,
+  .grid-3,
+  .grid-2 {
+    gap: 20px;
+  }
+
+  .info-card,
+  .mini-box,
+  .channel-card {
+    padding: 24px;
   }
 
   .error-dir-grid {
