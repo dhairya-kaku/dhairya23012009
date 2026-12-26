@@ -34,6 +34,11 @@
       "permanent": true
     },
     {
+      "source": "/apk.html",
+      "destination": "/apk",
+      "permanent": true
+    },
+    {
       "source": "/Favicon.png",
       "destination": "/favicon.png",
       "permanent": true
@@ -59,6 +64,10 @@
     {
       "source": "/contact",
       "destination": "/contact.html"
+    },
+    {
+      "source": "/apk",
+      "destination": "/apk.html"
     }
   ],
   "headers": [
@@ -101,7 +110,7 @@
       ]
     },
     {
-      "source": "/:page(about|education|projects|certificates|contact)",
+      "source": "/:page(about|education|projects|certificates|apk|contact)",
       "headers": [
         {
           "key": "X-Robots-Tag",
